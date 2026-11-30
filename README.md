@@ -50,13 +50,37 @@ and track progress.
 
 ## Architecture
 
-TaskFlow uses a monorepo structure with independent frontend
-and backend applications.
+TaskFlow is organized as a monorepo containing two independent applications and shared infrastructure.
 
-- frontend: Next.js application.
-- backend: Node.js REST API.
+```text
+TaskFlow/
+├── frontend/
+│ └── src/
+│ └── app/
+├── backend/
+│ └── src/
+├── docker/
+├── .editorconfig
+├── .gitignore
+└── README.md
+```
+
+### Applications
+
+- `frontend/`: Next.js application using React and TypeScript.
+- `backend/`: Node.js API using Fastify and TypeScript.
+
+### Infrastructure
+
+- `docker/`: shared infrastructure configuration.
 - PostgreSQL: relational database.
-- Docker: development infrastructure.
+- Prisma: database ORM.
+
+### Development Approach
+
+Frontend and backend are developed independently while sharing the same Git repository.
+
+The project is developed incrementally, with an emphasis on maintainability, security, testing, and professional development practices.
 
 ## Project Status
 
