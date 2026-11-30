@@ -1,16 +1,13 @@
 import Fastify from "fastify";
+import { healthRoutes } from "./routes/health.js";
 
 export const buildApp = () => {
   const app = Fastify({
     logger: true,
   });
 
-  app.get("/health", async () => {
-    return {
-      status: "ok",
-      application: "TaskFlow",
-    };
-  });
+  // Register route plugins.
+  app.register(healthRoutes);
 
   return app;
 };
