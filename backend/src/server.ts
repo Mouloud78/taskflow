@@ -1,27 +1,9 @@
-//Import Fastify
-import Fastify from "fastify";
+import { buildApp } from "./app.js";
 
-//Create the server instance
-const app = Fastify({
-  /**enables Fastify's built-in logger, which is based on Pino.
-    - It will allow us, in particular, to see:
-    - Received HTTP requests.
-    - Server startup information.
-    - Errors.
-    - Information useful for debugging.
-   */
-  logger: true,
-});
+//Build the application
+const app = buildApp();
 
-//Defining our first route
-app.get("/health", async () => {
-  return {
-    status: "ok",
-    application: "TaskFlow",
-  };
-});
-
-//Create the startup function an asynchronous function that will be responsible for starting the server.
+//Start the server
 const start = async (): Promise<void> => {
   try {
     await app.listen({
@@ -34,5 +16,5 @@ const start = async (): Promise<void> => {
   }
 };
 
-//Start the server
+//Start the application
 await start();
