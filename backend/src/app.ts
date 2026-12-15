@@ -1,5 +1,7 @@
 import Fastify from "fastify";
+import { ZodError } from "zod";
 import { healthRoutes } from "./routes/health.js";
+import { taskRoutes } from "./routes/tasks.js";
 
 export const buildApp = () => {
   const app = Fastify({
@@ -9,6 +11,18 @@ export const buildApp = () => {
   // Centralize error handling.
   app.setErrorHandler((error, request, reply) => {
     request.log.error(error);
+
+    // Handle Zod validation errors.
+    if (error instanceof ZodError) {
+      return reply.status(400).send({
+        status: "error",
+        message: "Validation failed",
+        errors: error.issues.map((issue) => ({
+          path: issue.path.join("."),
+          message: issue.message,
+        })),
+      });
+    }
 
     const isClientError =
       error instanceof Error &&
@@ -26,7 +40,7 @@ export const buildApp = () => {
         ? error.message
         : "Internal server error";
 
-    reply.status(statusCode).send({
+    return reply.status(statusCode).send({
       status: "error",
       message,
     });
@@ -34,6 +48,7 @@ export const buildApp = () => {
 
   // Register route plugins.
   app.register(healthRoutes);
+  app.register(taskRoutes);
 
   return app;
 };
