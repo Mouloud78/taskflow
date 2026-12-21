@@ -7,6 +7,8 @@ export const createTaskSchema = z.object({
   description: z.string().trim().max(1000).optional(),
 
   priority: z.enum(["low", "medium", "high"]),
+
+  projectId: z.uuid(),
 });
 
 // Infer the TypeScript type from the validation schema.

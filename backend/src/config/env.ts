@@ -21,7 +21,18 @@ try {
 // Define and validate environment variables.
 const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+
   HOST: z.string().min(1).default("127.0.0.1"),
+
+  DATABASE_URL: z
+    .url()
+    .refine(
+      (value) =>
+        value.startsWith("postgresql://") || value.startsWith("postgres://"),
+      {
+        message: "DATABASE_URL must be a valid PostgreSQL connection URL",
+      },
+    ),
 });
 
 // Validate the environment.

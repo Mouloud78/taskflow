@@ -2,10 +2,16 @@ import Fastify from "fastify";
 import { ZodError } from "zod";
 import { healthRoutes } from "./routes/health.js";
 import { taskRoutes } from "./routes/tasks.js";
+import { prisma } from "./lib/prisma.js";
 
 export const buildApp = () => {
   const app = Fastify({
     logger: true,
+  });
+
+  // Disconnect Prisma when the Fastify application closes.
+  app.addHook("onClose", async () => {
+    await prisma.$disconnect();
   });
 
   // Centralize error handling.
